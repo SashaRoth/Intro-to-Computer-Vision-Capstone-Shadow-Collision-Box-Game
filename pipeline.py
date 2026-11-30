@@ -15,7 +15,7 @@ import display_results as disp
 import evaluation as eval
 
 # parameters
-sigma = 8.0
+sigma = 0.0
 blur_size = (int(sigma*6+1), int(sigma*6+1))
 shift = 30
 
@@ -52,7 +52,7 @@ img_blur = cv2.GaussianBlur(img, blur_size, sigma)
 img_gray = cv2.cvtColor(img_blur, cv2.COLOR_BGR2GRAY)
 
 # step #2: Global OTSU thresholding
-img_trans = img_gray - shift
+img_trans = np.clip(img_gray.astype(np.float32) - shift, 0, 255).astype(np.uint8) # shift the image to make the shadow darker
 threshold = ip.otsu_threshold(img_trans) #<-- custom function to find OTSU threshold
 img_thresh = (img_gray < threshold).astype(np.uint8) * 255 
 

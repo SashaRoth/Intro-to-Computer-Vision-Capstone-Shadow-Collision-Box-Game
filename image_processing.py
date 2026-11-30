@@ -4,6 +4,7 @@
 import cv2
 import numpy as np
 import shapes
+import display_results as disp
 
 def otsu_threshold(img):
     """Otsu's threshold from its definition. Returns int."""
@@ -21,6 +22,15 @@ def otsu_threshold(img):
     #  4. return int(argmax)
     return int(np.argmax(sigma2))
 
+def otsu_local(img):
+    """Otsu's thresholding applied to each pixel's local neighbourhood. Returns binary mask."""
+    # 1. Create a local mean image using a Gaussian filter
+    local_mean = cv2.GaussianBlur(img.astype(np.float32), (15, 15), 0)
+    # 2. Subtract the local mean from the original image
+    img_trans = img.astype(np.float32) - local_mean
+    # 3. Apply Otsu's thresholding to the transformed image
+    return otsu_threshold(img_trans.astype(np.uint8))
+
 def clean_mask(mask, open=2, close=2):
     """Open with disk(r_open), then close with disk(r_close). Returns binary mask."""
     opened = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_OPEN, shapes.rectangle(open, open/2))
@@ -31,6 +41,7 @@ def keep_largest_contour(mask):
     """Keep only the largest contour in a binary mask. Returns binary mask"""
     contours, hierarchy = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     cont = max(contours, key=cv2.contourArea)
+    print(f"Found {len(contours)} contours, keeping the largest with area {cv2.contourArea(cont)}")
     out = np.zeros(mask.shape, np.uint8)
     cv2.drawContours(out, [cont], -1, 255, cv2.FILLED)
     return np.bitwise_and(mask, out)
@@ -56,5 +67,6 @@ def hole_removal(mask):
     """Remove holes from a binary mask using contours."""
     flipped = 255 - mask.astype(np.uint8)  # Invert the mask to get holes as foreground
     removed = keep_largest_contour(flipped)  # Keep only the largest hole (the background)
+    disp.images([mask, flipped, removed], ["Original Mask", "Inverted Mask", "Largest Hole"])
     cleaned = 255 - removed.astype(np.uint8)  # Invert back to original mask
     return cleaned.astype(np.bool)

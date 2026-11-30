@@ -26,12 +26,12 @@ SHOW_MASK = True                       # overlay the mask on the background (tog
 MASK_TINT = (255, 70, 70, 110)         # RGBA colour of the overlay
 
 SPRITE_PATH = sys.argv[3] if len(sys.argv) > 3 else "cat2.png"
-SPRITE_HEIGHT = 68                     # on-screen height in px (width keeps aspect ratio)
+SPRITE_HEIGHT = 38                     # on-screen height in px (width keeps aspect ratio)
 SPRITE_FACES_RIGHT = True              # set False if your art faces left
 FALLBACK_W, FALLBACK_H = 20, 32        # used if no sprite is found
 MOVE_SPEED = 4.0
 GRAVITY = 0.55
-JUMP_SPEED = 14.5
+JUMP_SPEED = 10.5
 MAX_FALL = 14.0
 MAX_STEP = 4                           # tallest ledge / slope (in px) you can walk up
 
