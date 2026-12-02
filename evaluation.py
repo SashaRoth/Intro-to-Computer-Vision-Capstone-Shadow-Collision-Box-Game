@@ -7,7 +7,7 @@ import cv2
 from scipy import ndimage as ndi
 import matplotlib.pyplot as plt
 
-import display_results as disp
+import image_manipulation as im
 
 
 def mean_edge_distance(result, benchmark):
@@ -30,11 +30,8 @@ def mean_edge_distance(result, benchmark):
         to_result[benchmark_edge],
     ))
     mean_distance = edge_distances.mean()
-
-    disp.images([result, benchmark, diff, superimposed],
-                ['Result', 'Benchmark', 'Difference', 'Superimposed, mean distance: {:.2f}'.format(mean_distance)])
     
-    return mean_distance
+    return mean_distance, diff, superimposed
 
 def IoU(result, benchmark):
     """Compute the Intersection over Union (IoU) between two binary masks."""

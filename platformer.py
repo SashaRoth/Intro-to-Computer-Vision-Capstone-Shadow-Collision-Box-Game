@@ -31,7 +31,7 @@ SPRITE_FACES_RIGHT = True              # set False if your art faces left
 FALLBACK_W, FALLBACK_H = 20, 32        # used if no sprite is found
 MOVE_SPEED = 4.0
 GRAVITY = 0.55
-JUMP_SPEED = 10.5
+JUMP_SPEED = 14.5
 MAX_FALL = 14.0
 MAX_STEP = 4                           # tallest ledge / slope (in px) you can walk up
 
@@ -95,7 +95,6 @@ def build_platform_mask(mask_img, size):
     flat.blit(mask_img, (0, 0))                          # transparency -> black
 
     rgb = pygame.surfarray.array3d(flat)                 # shape (w, h, 3)
-    print("mask brightest value seen:", rgb.max(), flush=True)
     solid = rgb.max(axis=2) > 128                        # bright = solid
 
     alpha_surf = pygame.Surface(size, pygame.SRCALPHA)
@@ -230,7 +229,6 @@ def main():
 
     platform = build_platform_mask(mask_img, size)
     solid = platform.count()
-    print(f"solid pixels: {solid} of {size[0] * size[1]}", flush=True)
     pygame.display.set_caption(f"Platformer - solid {solid}/{size[0] * size[1]}")
 
     overlay = platform.to_surface(setcolor=MASK_TINT, unsetcolor=(0, 0, 0, 0)).convert_alpha()
