@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Usage: bash parameter_sweep.sh IMAGE1 IMAGE2 IMAGE3 IMAGE4 IMAGE5 IMAGE6
-if [[ $# -ne 6 ]]; then
+if [[ $# -ne 2 ]]; then
 	echo "Usage: $0 IMAGE1 IMAGE2 IMAGE3 IMAGE4 IMAGE5 IMAGE6" >&2
 	exit 1
 fi

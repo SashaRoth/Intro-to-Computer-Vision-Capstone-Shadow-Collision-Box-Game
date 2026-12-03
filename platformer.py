@@ -25,7 +25,7 @@ FPS = 60
 SHOW_MASK = True                       # overlay the mask on the background (toggle with M)
 MASK_TINT = (255, 70, 70, 110)         # RGBA colour of the overlay
 
-SPRITE_PATH = sys.argv[3] if len(sys.argv) > 3 else "cat2.png"
+SPRITE_PATH = sys.argv[3] if len(sys.argv) > 3 else "cat.png"
 SPRITE_HEIGHT = 38                     # on-screen height in px (width keeps aspect ratio)
 SPRITE_FACES_RIGHT = True              # set False if your art faces left
 FALLBACK_W, FALLBACK_H = 20, 32        # used if no sprite is found
