@@ -24,6 +24,8 @@ def otsu_threshold(img):
 def keep_largest_contour(mask):
     """Keeps only the largest contour in a binary mask"""
     contours, hierarchy = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    #get the sizes of the contours
+    contour_sizes = [cv2.contourArea(contour) for contour in contours]
     cont = max(contours, key=cv2.contourArea)
     out = np.zeros(mask.shape, np.uint8)
     cv2.drawContours(out, [cont], -1, 255, cv2.FILLED)

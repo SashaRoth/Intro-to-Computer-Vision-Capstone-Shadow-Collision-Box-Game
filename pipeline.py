@@ -4,6 +4,7 @@ import sys
 import cv2
 import numpy as np
 import subprocess
+from skimage.filters import threshold_otsu, threshold_local
 
 # custom imports
 import cvat
@@ -15,7 +16,8 @@ import evaluation as eval
 image_argument = sys.argv[1] if len(sys.argv) > 1 else "testshadow"
 shift = float(sys.argv[2]) if len(sys.argv) > 2 else 35
 sigma = float(sys.argv[3]) if len(sys.argv) > 3 else None
-full_run = True # set to False for parameter sweep
+full_run = True  # set to False for parameter sweep
+OTSU = "global"  # set to "local" for local OTSU thresholding
 
 filename, extension = os.path.splitext(os.path.basename(image_argument))
 img, image_path = im.get(image_argument)
@@ -51,8 +53,14 @@ img_blur = cv2.GaussianBlur(img_gray, blur_size, sigma)
 
 # step #2: Global OTSU thresholding
 img_trans = np.clip(img_gray.astype(np.float32) - shift, 0, 255).astype(np.uint8) # shift the image to make the shadow darker
-threshold = ip.otsu_threshold(img_trans) #<-- custom function to find OTSU threshold
-img_thresh = (img_gray < threshold).astype(np.uint8) * 255 
+if OTSU == "global":
+    threshold = ip.otsu_threshold(img_trans) #<-- custom function to find OTSU threshold
+    img_thresh = (img_gray < threshold).astype(np.uint8) * 255
+elif OTSU == "local":
+    local = threshold_local(img_gray, block_size=301, offset=-5)
+    img_thresh = (img_gray < local).astype(np.uint8) * 255
+else:
+    raise ValueError("OTSU parameter must be either 'global' or 'local'.")
 
 # step #3: Find contours, keep only the largest one
 img_cont = ip.keep_largest_contour(img_thresh) #<-- custom function to keep only largest object
